@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FADI - Cyber Matrix</title>
+    <!-- مكتبة تيليجرام Web App -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --primary-glow: #00f0ff;
+            --secondary-glow: #ff003c;
+            --panel-bg: rgba(20, 20, 20, 0.6);
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.1) 0%, transparent 50%);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            background: linear-gradient(90deg, var(--primary-glow), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+        .header p {
+            color: #888;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .cyber-btn {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px 10px;
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        .cyber-btn:active {
+            transform: scale(0.95);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+        .cyber-btn.danger {
+            border-color: rgba(255, 0, 60, 0.2);
+        }
+        .cyber-btn.danger:active {
+            border-color: var(--secondary-glow);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+        }
+        .icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .status-bar {
+            margin-top: 30px;
+            padding: 15px;
+            background: var(--panel-bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-glow);
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>FADI MATRIX</h1>
+        <p>نظام التحكم المتقدم - الإصدار المستقبلي</p>
+    </div>
+
+    <div class="grid-container">
+        <button class="cyber-btn" onclick="sendCommand('add_account')">
+            <span class="icon">🎯</span>
+            إضافة حساب
+        </button>
+        <button class="cyber-btn" onclick="sendCommand('show_accounts')">
+            <span class="icon">📋</span>
+            عرض الحسابات
+        </button>
+        
+        <button class="cyber-btn" onclick="sendCommand('trans_ids')">
+            <span class="icon">🚀</span>
+            نقل بالأيديهات
+        </button>
+        <button class="cyber-btn" onclick="sendCommand('trans')">
+            <span class="icon">🛸</span>
+            نقل باليوزرات
+        </button>
+
+        <button class="cyber-btn" onclick="sendCommand('collect_hidden')">
+            <span class="icon">👁️‍🗨️</span>
+            تجميع مخفي
+        </button>
+        <button class="cyber-btn" onclick="sendCommand('check_banned')">
+            <span class="icon">🛡️</span>
+            فحص المحظور
+        </button>
+
+        <button class="cyber-btn danger" onclick="sendCommand('safe_clean_scan')">
+            <span class="icon">🧹</span>
+            تنظيف الجلسات
+        </button>
+        <button class="cyber-btn danger" onclick="sendCommand('stop_operation')">
+            <span class="icon">⛔</span>
+            إيقاف العمليات
+        </button>
+    </div>
+
+    <div class="status-bar">
+        ⚡ متصل بخوادم تيليجرام | جاهز لتلقي الأوامر
+    </div>
+
+    <script>
+        // تهيئة تطبيق تيليجرام
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // فتح النافذة بحجم الشاشة الكامل
+
+        // دالة إرسال الأوامر للبوت
+        function sendCommand(command) {
+            tg.sendData(command);
+        }
+    </script>
+</body>
+</html>
